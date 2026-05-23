@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI × 의생명과학 세미나</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: #f0f2f5;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ── shared slide shell ── */
+.slide {
+  width: 100%;
+  max-width: 960px;
+  border-radius: 16px;
+  border: 0.5px solid #e2e8f0;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  padding: 48px 52px 40px 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  page-break-after: always;
+}
+
+.bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(30,120,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,120,255,0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.accent-bar {
+  position: absolute; top: 0; left: 28px;
+  width: 3px; height: 100%;
+  background: #1e78ff; opacity: 0.75;
+}
+
+.corner-tag {
+  position: absolute; bottom: 18px; right: 28px;
+  font-size: 9px; color: #cbd5e1; letter-spacing: 2px; z-index: 2;
+}
+
+/* ── slide number badge ── */
+.slide-num {
+  font-size: 11px; color: #1e78ff;
+  letter-spacing: 3px; text-transform: uppercase; font-weight: 400;
+  margin-bottom: 8px;
+}
+
+/* ── titles ── */
+.title-main {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 50px; color: #0f172a;
+  letter-spacing: 2px; line-height: 1;
+}
+.title-main .accent { color: #1e78ff; }
+
+.title-sub {
+  font-size: 14px; color: #94a3b8; font-weight: 300; padding-bottom: 4px;
+}
+
+.section-tag {
+  display: inline-block;
+  background: #eff6ff; border: 0.5px solid #bfdbfe;
+  border-radius: 20px; padding: 3px 14px;
+  font-size: 11px; color: #1e78ff; letter-spacing: 1px;
+  text-transform: uppercase; font-weight: 400;
+  margin-bottom: 10px;
+}
+
+/* ── divider ── */
+.divider {
+  width: 100%; height: 0.5px;
+  background: #e2e8f0;
+}
+
+/* ── 3-col grid ── */
+.col3 {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  flex: 1;
+}
+.col-div { background: #e2e8f0; margin: 0 6px; }
+.col { padding: 0 18px; display: flex; flex-direction: column; gap: 9px; }
+.col:first-child { padding-left: 0; }
+.col:last-child { padding-right: 0; }
+
+.col-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: #eff6ff; border: 0.5px solid #bfdbfe;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; color: #1e78ff; margin-bottom: 3px;
+}
+.col-label {
+  font-size: 10px; color: #94a3b8; font-weight: 400;
+  letter-spacing: 1.5px; text-transform: uppercase;
+}
+.col-head {
+  font-size: 20px; font-weight: 700; color: #0f172a; line-height: 1.25;
+}
+.col-head .a { color: #1e78ff; }
+.col-body {
+  font-size: 12px; color: #64748b; line-height: 1.8; font-weight: 300;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #eff6ff; border: 0.5px solid #bfdbfe;
+  border-radius: 20px; padding: 3px 11px;
+  font-size: 11px; color: #1e78ff; width: fit-content; margin-top: 2px;
+}
+.dot { width: 5px; height: 5px; border-radius: 50%; background: #1e78ff; flex-shrink:0; }
+
+/* ── bottom quote bar ── */
+.qbar {
+  background: #f8fafc;
+  border: 0.5px solid #e2e8f0;
+  border-left: 3px solid #1e78ff;
+  border-radius: 8px; padding: 12px 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.qmark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px; color: #1e78ff; opacity: 0.35; line-height: 1; flex-shrink: 0;
+}
+.qtext { font-size: 12.5px; color: #64748b; font-weight: 300; line-height: 1.65; }
+.qtext strong { color: #1e3a5f; font-weight: 500; }
+
+/* ── note sidebar (부가설명) ── */
+.with-notes { display: flex; gap: 20px; flex: 1; }
+.main-content { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.notes-col {
+  width: 190px; flex-shrink: 0;
+  background: #f8fafc;
+  border: 0.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.notes-title {
+  font-size: 9px; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase;
+  border-bottom: 0.5px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 2px;
+}
+.note-item { display: flex; flex-direction: column; gap: 2px; }
+.note-term { font-size: 11px; font-weight: 500; color: #1e78ff; }
+.note-def { font-size: 10.5px; color: #64748b; line-height: 1.5; font-weight: 300; }
+
+/* ── cover slide ── */
+.cover {
+  min-height: 340px;
+  background: #ffffff;
+  justify-content: center;
+}
+.cover-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 18px; }
+.cover-eyebrow { font-size: 11px; color: #1e78ff; letter-spacing: 4px; text-transform: uppercase; font-weight: 400; }
+.cover-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px; color: #0f172a; letter-spacing: 3px; line-height: 0.95;
+}
+.cover-title .a { color: #1e78ff; }
+.cover-subtitle { font-size: 15px; color: #64748b; font-weight: 300; }
+.cover-meta { display: flex; gap: 24px; margin-top: 8px; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 2px; }
+.cover-meta-label { font-size: 9px; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; }
+.cover-meta-val { font-size: 13px; color: #334155; font-weight: 400; }
+
+/* ── TOC slide ── */
+.toc-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; flex: 1;
+}
+.toc-item {
+  display: flex; align-items: center; gap: 12px;
+  background: #f8fafc; border: 0.5px solid #e2e8f0;
+  border-radius: 10px; padding: 14px 16px;
+}
+.toc-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; color: #bfdbfe; line-height: 1; flex-shrink: 0; width: 36px;
+}
+.toc-label { font-size: 13px; color: #334155; font-weight: 400; line-height: 1.4; }
+.toc-label small { display: block; font-size: 11px; color: #94a3b8; font-weight: 300; margin-top: 2px; }
+
+/* ── section divider slide ── */
+.sec-div-slide {
+  min-height: 220px; justify-content: center; align-items: flex-start;
+  background: #f8fafc;
+}
+.sec-num-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 120px; color: #e2e8f0; line-height: 1;
+  position: absolute; right: 40px; bottom: -10px; z-index: 1;
+}
+.sec-title-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px; color: #0f172a; letter-spacing: 2px; position: relative; z-index: 2;
+}
+
+/* ── tech card (2-col: tech + cases) ── */
+.tech-layout { display: flex; gap: 20px; flex: 1; }
+.tech-main { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.tech-side { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; }
+
+.tech-desc-box {
+  background: #f8fafc; border: 0.5px solid #e2e8f0; border-radius: 10px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.tech-label { font-size: 10px; color: #94a3b8; letter-spacing: 1.5px; text-transform: uppercase; }
+.tech-name { font-size: 18px; font-weight: 700; color: #0f172a; }
+.tech-explain { font-size: 12px; color: #64748b; line-height: 1.75; font-weight: 300; }
+
+.change-box {
+  background: #eff6ff; border: 0.5px solid #bfdbfe; border-radius: 10px;
+  padding: 12px 16px; display: flex; gap: 10px; align-items: flex-start;
+}
+.change-icon { font-size: 16px; color: #1e78ff; flex-shrink: 0; margin-top: 1px; }
+.change-text { font-size: 12px; color: #1e3a5f; line-height: 1.7; font-weight: 400; }
+
+.side-box {
+  background: #f8fafc; border: 0.5px solid #e2e8f0; border-radius: 10px;
+  padding: 13px 14px; display: flex; flex-direction: column; gap: 6px;
+}
+.side-box-title { font-size: 10px; color: #94a3b8; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+.case-item { display: flex; gap: 7px; align-items: flex-start; }
+.case-dot { width: 5px; height: 5px; border-radius: 50%; background: #1e78ff; margin-top: 5px; flex-shrink: 0; }
+.case-text { font-size: 11.5px; color: #334155; line-height: 1.55; }
+
+/* ── company table slide ── */
+.co-table { width: 100%; border-collapse: collapse; flex: 1; }
+.co-table th {
+  font-size: 10px; color: #94a3b8; letter-spacing: 1.5px; text-transform: uppercase;
+  font-weight: 400; text-align: left; padding: 8px 14px;
+  border-bottom: 0.5px solid #e2e8f0;
+}
+.co-table td {
+  font-size: 12.5px; color: #334155; padding: 11px 14px;
+  border-bottom: 0.5px solid #f1f5f9; vertical-align: middle;
+}
+.co-table tr:last-child td { border-bottom: none; }
+.co-table td:first-child { font-size: 11px; color: #1e78ff; font-weight: 500; }
+.co-table td:nth-child(2) { font-weight: 500; color: #0f172a; }
+.co-tag { font-size: 10px; background: #f8fafc; border: 0.5px solid #e2e8f0; border-radius: 4px; padding: 2px 7px; color: #64748b; }
+
+/* ── pipeline slide ── */
+.pipeline { display: flex; align-items: center; gap: 0; flex: 1; justify-content: center; }
+.pipe-step {
+  flex: 1; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; padding: 0 8px;
+}
+.pipe-circle {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; border: 2px solid;
+}
+.pipe-past { background: #f8fafc; border-color: #bfdbfe; color: #1e78ff; }
+.pipe-now  { background: #eff6ff; border-color: #1e78ff; color: #1e78ff; }
+.pipe-future { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+.pipe-label { font-size: 13px; font-weight: 500; color: #0f172a; }
+.pipe-sub { font-size: 11px; color: #94a3b8; line-height: 1.5; }
+.pipe-arrow { font-size: 20px; color: #bfdbfe; flex-shrink: 0; }
+.pipe-era {
+  font-size: 10px; background: #f8fafc; border: 0.5px solid #e2e8f0;
+  border-radius: 10px; padding: 2px 10px; color: #94a3b8; margin-top: 2px;
+}
+
+/* ── limit slide ── */
+.limit-head {
+  background: #fff7ed; border: 0.5px solid #fed7aa; border-radius: 10px;
+  padding: 12px 18px; display: flex; align-items: center; gap: 12px;
+}
+.limit-head-icon { font-size: 20px; color: #ea580c; }
+.limit-head-text { font-size: 14px; font-weight: 500; color: #7c2d12; }
+.limit-items { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.limit-item {
+  background: #f8fafc; border: 0.5px solid #e2e8f0; border-left: 3px solid #e2e8f0;
+  border-radius: 8px; padding: 10px 14px; font-size: 12.5px; color: #334155; line-height: 1.65;
+}
+.limit-item.warn { border-left-color: #fbbf24; }
+.limit-item.danger { border-left-color: #f87171; }
+.limit-one {
+  font-size: 13px; font-weight: 500; color: #0f172a;
+  border-top: 0.5px solid #e2e8f0; padding-top: 12px; margin-top: 4px;
+}
+.limit-one::before { content: "→ "; color: #1e78ff; }
+
+/* ── Q&A slide ── */
+.qa-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.qa-big { font-family: 'Bebas Neue', sans-serif; font-size: 90px; color: #0f172a; letter-spacing: 4px; line-height: 1; }
+.qa-big .a { color: #1e78ff; }
+.qa-sub { font-size: 15px; color: #94a3b8; font-weight: 300; }
+.qa-pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.qa-pill {
+  background: #eff6ff; border: 0.5px solid #bfdbfe;
+  border-radius: 20px; padding: 6px 18px;
+  font-size: 12px; color: #1e78ff;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 0: COVER
+═══════════════════════════════════════════════ -->
+<div class="slide cover" style="min-height:340px;">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Team Seminar Presentation</div>
+    <div class="cover-title">AI <span class="a">×</span><br>의생명과학</div>
+    <div class="cover-subtitle">과거·현재·미래 — AI가 바꾸는 의생명 연구의 지형</div>
+    <div class="divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">과목</div>
+        <div class="cover-meta-val">AI 기술 세미나</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">키워드</div>
+        <div class="cover-meta-val">신약 개발 · 의료영상 · 단백질 구조 · 임상 최적화</div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-num-big" style="font-size:160px; opacity:0.06;">AI</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 1: 목차
+═══════════════════════════════════════════════ -->
+<div class="slide" style="min-height:400px;">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">Contents</div>
+    <div class="title-main">목차</div>
+  </div>
+  <div class="divider"></div>
+  <div class="toc-grid" style="position:relative;z-index:2;">
+    <div class="toc-item">
+      <div class="toc-num">01</div>
+      <div class="toc-label">AI × 의생명이 왜 중요한가<small>신약 개발 현실 · 데이터 폭증 · AI 필요성</small></div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">02</div>
+      <div class="toc-label">과거 AI 기술 (2010s–2022)<small>의료영상 · AlphaFold · 신약 후보 탐색</small></div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">03</div>
+      <div class="toc-label">현재 AI 기술 (2023–2026)<small>생성형 AI · 조기진단 · 임상 최적화</small></div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">04</div>
+      <div class="toc-label">실제 AI 기술 활용 기업<small>Insilico · DeepMind · Lunit 외</small></div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">05</div>
+      <div class="toc-label">미래 AI 기술 전망<small>개인화 의료 · 합성생물학 · 가상 임상</small></div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">06</div>
+      <div class="toc-label">분류 → 설계 → 자율화<small>과거-현재-미래 파이프라인</small></div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">07</div>
+      <div class="toc-label">AI의 한계<small>데이터 편향 · Black Box · 규제 공백</small></div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">08</div>
+      <div class="toc-label">Q &amp; A<small></small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 2: 01 — AI × 의생명이 왜 중요한가
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">01 — Introduction</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main">AI <span class="accent">×</span> 의생명</div>
+      <div class="title-sub">왜 지금, 왜 필수인가</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="col3">
+        <div class="col">
+          <div class="col-icon"><i class="ti ti-clock" aria-hidden="true"></i></div>
+          <div class="col-label">신약 개발 현실</div>
+          <div class="col-head">평균 <span class="a">15년</span>,<br>1조 원 이상</div>
+          <div class="col-body">신약 하나가 시장에 나오기까지 평균 15년과 1조 원 이상의 비용이 투입되며, 성공률은 10% 미만에 불과하다.</div>
+          <div class="pill"><span class="dot"></span>성공률 &lt; 10%</div>
+        </div>
+        <div class="col-div"></div>
+        <div class="col">
+          <div class="col-icon"><i class="ti ti-database" aria-hidden="true"></i></div>
+          <div class="col-label">의료 데이터 폭증</div>
+          <div class="col-head">데이터는<br><span class="a">넘치는데</span></div>
+          <div class="col-body">유전체, 의료영상, EHR 등 데이터는 폭발적으로 증가하고 있지만, 이를 분석할 인력과 도구가 절대적으로 부족하다.</div>
+          <div class="pill"><span class="dot"></span>유전체 · 영상 · EHR</div>
+        </div>
+        <div class="col-div"></div>
+        <div class="col">
+          <div class="col-icon"><i class="ti ti-brain" aria-hidden="true"></i></div>
+          <div class="col-label">AI의 역할</div>
+          <div class="col-head">분석할<br><span class="a">AI</span>가 필요하다</div>
+          <div class="col-body">데이터를 읽고, 패턴을 찾고, 가설을 생성하는 것까지 — AI는 인간이 놓칠 수 있는 신호를 포착하고 연구 속도를 높인다.</div>
+          <div class="pill"><span class="dot"></span>속도 · 정확도 · 확장성</div>
+        </div>
+      </div>
+      <div class="qbar">
+        <div class="qmark">"</div>
+        <div class="qtext"><strong>데이터는 넘치는데 분석할 사람이 없다</strong> — 이 간극을 메우는 것이 AI의 핵심 역할이며, 의생명 연구 병목을 해소할 현실적 해법이다.</div>
+      </div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">EHR</div>
+        <div class="note-def">Electronic Health Record. 전자의무기록. 환자의 진단·처방·검사 결과를 디지털로 기록·관리하는 시스템.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION DIVIDER: 과거기술
+═══════════════════════════════════════════════ -->
+<div class="slide sec-div-slide" style="min-height:180px;">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="section-tag">Section 02</div>
+    <div class="sec-title-big">의생명 AI 과거기술<br><span style="font-size:24px;color:#94a3b8;font-family:'Noto Sans KR';font-weight:300;letter-spacing:1px;">2010s — 2022</span></div>
+  </div>
+  <div class="sec-num-big">02</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 3: 과거 — 의료영상 AI 진단
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">02 — Past Technology 1/3</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:40px;">의료영상 <span class="accent">AI</span> 진단</div>
+      <div class="title-sub">CNN 기반 딥러닝</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="tech-layout">
+        <div class="tech-main">
+          <div class="tech-desc-box">
+            <div class="tech-label">핵심 기술</div>
+            <div class="tech-name">CNN (Convolutional Neural Network)</div>
+            <div class="tech-explain">수십만 장의 라벨링된 의료영상을 학습해 이미지 내 병변 패턴을 자동으로 추출·분류하는 딥러닝 모델. 이미지의 공간적 특징(엣지, 텍스처)을 계층적으로 학습해 병변 위치와 종류를 판별한다.</div>
+          </div>
+          <div class="change-box">
+            <div class="change-icon"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+            <div class="change-text"><strong>패러다임 전환:</strong> 의사 단독 판독 → AI 보조 판독으로 진단 속도·일관성 향상. 영상의학과 workflow 전반에 변화.</div>
+          </div>
+        </div>
+        <div class="tech-side">
+          <div class="side-box">
+            <div class="side-box-title">실제 사례</div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>IDx-DR</strong> — 당뇨망막병증 AI 진단, FDA 최초 자율 AI 승인</span></div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>Lunit INSIGHT</strong> — 흉부 X-ray 폐결절 검출, FDA·CE 인증</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">CNN</div>
+        <div class="note-def">Convolutional Neural Network. 이미지 내 공간적 패턴을 합성곱 연산으로 계층 학습하는 딥러닝 구조.</div>
+      </div>
+      <div class="note-item">
+        <div class="note-term">라벨링</div>
+        <div class="note-def">AI 학습을 위해 의료 전문가가 영상 내 병변 위치·종류를 수동으로 표시하는 작업.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 4: 과거 — AlphaFold
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">02 — Past Technology 2/3</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:40px;"><span class="accent">AlphaFold</span> 단백질 구조 예측</div>
+      <div class="title-sub">Transformer 기반 딥러닝</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="tech-layout">
+        <div class="tech-main">
+          <div class="tech-desc-box">
+            <div class="tech-label">핵심 기술</div>
+            <div class="tech-name">Transformer 기반 딥러닝 + MSA</div>
+            <div class="tech-explain">진화적으로 보존된 아미노산 서열 패턴(MSA)을 분석해 아미노산 간 거리·각도 관계를 학습, 3D 구조를 출력한다. X선 결정학·NMR로 수년 걸리던 구조 해석을 수 분으로 단축.</div>
+          </div>
+          <div class="change-box">
+            <div class="change-icon"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+            <div class="change-text"><strong>패러다임 전환:</strong> 수년 소요되던 구조 해석 → 수 분 단축. 2억+ 단백질 구조 공개. 신약 타겟 발굴의 출발점으로 자리잡음. 2024 노벨화학상 수상.</div>
+          </div>
+        </div>
+        <div class="tech-side">
+          <div class="side-box">
+            <div class="side-box-title">실제 사례</div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>CASP14</strong> — 압도적 우승 (2020), 단백질 구조 예측 벤치마크</span></div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>2억+ 단백질</strong> 구조 공개 — 전 세계 연구자 무료 이용</span></div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>2024 노벨화학상</strong> — Demis Hassabis</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">MSA</div>
+        <div class="note-def">Multiple Sequence Alignment. 여러 종의 상동 단백질 서열을 정렬해 진화적으로 보존된 패턴을 추출하는 기법.</div>
+      </div>
+      <div class="note-item">
+        <div class="note-term">NMR</div>
+        <div class="note-def">핵자기공명(Nuclear Magnetic Resonance). 자기장을 이용해 단백질 3D 구조를 분석하는 실험 기법.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 5: 과거 — ML 기반 신약 후보 탐색
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">02 — Past Technology 3/3</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:40px;">ML 기반 <span class="accent">신약 후보</span> 탐색</div>
+      <div class="title-sub">GNN · 생성모델 · ADMET 예측</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="tech-layout">
+        <div class="tech-main">
+          <div class="tech-desc-box">
+            <div class="tech-label">핵심 기술</div>
+            <div class="tech-name">GNN / VAE·GAN / ADMET 예측</div>
+            <div class="tech-explain">분자를 그래프로 표현해 활성을 예측하고, 생성모델(VAE·GAN)로 존재하지 않는 새 분자 구조를 설계한다. ADMET 예측으로 후보물질의 흡수·분포·대사·배설·독성을 사전 평가.</div>
+          </div>
+          <div class="change-box">
+            <div class="change-icon"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+            <div class="change-text"><strong>패러다임 전환:</strong> 수백만 화합물 in silico 스크리닝으로 초기 비용·시간 대폭 단축. 실험실 이전 단계에서 실패 후보 조기 제거.</div>
+          </div>
+        </div>
+        <div class="tech-side">
+          <div class="side-box">
+            <div class="side-box-title">실제 사례</div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>Halicin</strong> — MIT 2020, AI 발굴 신규 항생제 (기존 구조와 전혀 다름)</span></div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>Insilico Medicine</strong> — AI 설계 폐섬유증 치료 후보물질 임상 진입</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">GNN</div>
+        <div class="note-def">Graph Neural Network. 그래프신경망. 분자 구조(원자=노드, 결합=엣지)를 그래프로 모델링해 성질을 예측.</div>
+      </div>
+      <div class="note-item">
+        <div class="note-term">ADMET</div>
+        <div class="note-def">흡수(Absorption)·분포(Distribution)·대사(Metabolism)·배설(Excretion)·독성(Toxicity). 약물 후보 평가 핵심 지표.</div>
+      </div>
+      <div class="note-item">
+        <div class="note-term">In silico</div>
+        <div class="note-def">컴퓨터 시뮬레이션 기반 실험. In vitro(세포), In vivo(동물)와 대비되는 개념.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION DIVIDER: 현재기술
+═══════════════════════════════════════════════ -->
+<div class="slide sec-div-slide" style="min-height:180px;">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="section-tag">Section 03</div>
+    <div class="sec-title-big">현재 AI 기술<br><span style="font-size:24px;color:#94a3b8;font-family:'Noto Sans KR';font-weight:300;letter-spacing:1px;">2023 — 2026</span></div>
+  </div>
+  <div class="sec-num-big">03</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 6: 현재 — 생성형 AI 분자 설계
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">03 — Present Technology 1/3</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:40px;">생성형 AI 기반 <span class="accent">분자 설계</span></div>
+      <div class="title-sub">생성형 AI + 언어모델</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="tech-layout">
+        <div class="tech-main">
+          <div class="tech-desc-box">
+            <div class="tech-label">핵심 기술</div>
+            <div class="tech-name">생성형 AI + 바이오 언어모델</div>
+            <div class="tech-explain">단백질·DNA 서열을 언어처럼 학습한 모델이 존재하지 않는 새로운 분자 구조를 목적에 맞게 직접 생성. 기존 화합물 탐색(스크리닝) 방식을 근본적으로 대체한다.</div>
+          </div>
+          <div class="change-box">
+            <div class="change-icon"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+            <div class="change-text"><strong>패러다임 전환:</strong> 화합물 탐색 → 원하는 기능의 분자를 처음부터 설계. 신약 후보 도출 비용 <strong>1/10</strong>, 시간 <strong>1/3</strong> 단축.</div>
+          </div>
+        </div>
+        <div class="tech-side">
+          <div class="side-box">
+            <div class="side-box-title">실제 사례</div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>Evo-2</strong> — DNA 서열 생성·크로마틴 구조 설계</span></div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>Insilico Medicine</strong> — AI 설계 후보물질 임상 진입 (비용 1/10)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">크로마틴</div>
+        <div class="note-def">DNA와 단백질(히스톤)이 결합한 구조체. 유전자 발현 조절에 핵심적 역할.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 7: 현재 — AI 조기진단 플랫폼
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">03 — Present Technology 2/3</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:40px;">AI <span class="accent">조기진단</span> 플랫폼</div>
+      <div class="title-sub">멀티모달 딥러닝</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="tech-layout">
+        <div class="tech-main">
+          <div class="tech-desc-box">
+            <div class="tech-label">핵심 기술</div>
+            <div class="tech-name">멀티모달 딥러닝</div>
+            <div class="tech-explain">영상·혈액·유전체 등 서로 다른 형태의 데이터를 하나의 모델에 통합해 증상 발현 전 단계에서 질환을 예측. 단일 바이오마커의 한계를 극복한다.</div>
+          </div>
+          <div class="change-box">
+            <div class="change-icon"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+            <div class="change-text"><strong>패러다임 전환:</strong> 증상 나타나기 전 고위험군 선별 → 예방적 개입 가능. 단일 바이오마커 한계 극복.</div>
+          </div>
+        </div>
+        <div class="tech-side">
+          <div class="side-box">
+            <div class="side-box-title">실제 사례</div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>MIRIADE</strong> — 알츠하이머 조기진단 플랫폼</span></div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>Paige.AI</strong> — 전립선암 조직 판독, FDA 승인</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">멀티모달</div>
+        <div class="note-def">영상·텍스트·수치 등 다양한 형태(modality)의 데이터를 하나의 AI 모델에서 통합 처리하는 방식.</div>
+      </div>
+      <div class="note-item">
+        <div class="note-term">바이오마커</div>
+        <div class="note-def">질병 진단·예후 판단에 쓰이는 생물학적 지표. 혈중 단백질, 유전자 발현 등.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 8: 현재 — 임상시험 최적화
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">03 — Present Technology 3/3</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:40px;">임상시험 <span class="accent">최적화</span></div>
+      <div class="title-sub">NLP + 매칭 알고리즘</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="tech-layout">
+        <div class="tech-main">
+          <div class="tech-desc-box">
+            <div class="tech-label">핵심 기술</div>
+            <div class="tech-name">NLP + 환자 매칭 알고리즘</div>
+            <div class="tech-explain">EHR·유전체·생활습관 데이터를 분석해 임상시험 적합 환자를 자동으로 매칭한다. NLP로 비정형 의료 텍스트를 처리해 적합도를 수치화.</div>
+          </div>
+          <div class="change-box">
+            <div class="change-icon"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+            <div class="change-text"><strong>패러다임 전환:</strong> 임상시험 최대 병목이던 환자 모집 기간 대폭 단축. 소규모 희귀질환 임상 현실화.</div>
+          </div>
+        </div>
+        <div class="tech-side">
+          <div class="side-box">
+            <div class="side-box-title">실제 사례</div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text"><strong>TrialMatchAI</strong> — 종양학 임상 매칭률 92%</span></div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text">AI 기반 탈락 예측으로 시험 설계 최적화</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">NLP</div>
+        <div class="note-def">Natural Language Processing. 자연어처리. 컴퓨터가 인간의 언어를 이해·해석·생성할 수 있도록 돕는 AI 하위 분야.</div>
+      </div>
+      <div class="note-item">
+        <div class="note-term">EHR</div>
+        <div class="note-def">Electronic Health Record. 전자의무기록.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 9: 실제 AI 기술 활용 기업
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">04 — Industry</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:40px;">실제 <span class="accent">AI 활용</span> 기업</div>
+      <div class="title-sub">스타트업부터 빅파마까지</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;gap:16px;">
+    <table class="co-table">
+      <thead>
+        <tr>
+          <th>분야</th>
+          <th>기업</th>
+          <th>AI 적용 내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>신약 발굴</td>
+          <td>Insilico Medicine</td>
+          <td>AI 설계 후보물질 임상 2상 진입, 기존 대비 비용 1/10·시간 1/3</td>
+        </tr>
+        <tr>
+          <td>단백질 구조</td>
+          <td>DeepMind (Google)</td>
+          <td>AlphaFold로 2억+ 단백질 구조 예측·공개, 2024 노벨화학상</td>
+        </tr>
+        <tr>
+          <td>의료영상 진단</td>
+          <td>Lunit</td>
+          <td>흉부 X-ray 폐결절 검출 AI, FDA·CE 승인</td>
+        </tr>
+        <tr>
+          <td>유전체 분석</td>
+          <td>Illumina</td>
+          <td>NGS 장비 + ML 기반 변이 분석 자동화 리포트</td>
+        </tr>
+        <tr>
+          <td>임상시험</td>
+          <td>TrialMatchAI</td>
+          <td>종양학 임상 환자 매칭률 92%, 모집 기간 단축</td>
+        </tr>
+        <tr>
+          <td>빅파마</td>
+          <td>AstraZeneca / Novartis</td>
+          <td>사내 AI 신약 파이프라인 구축, 표적 발굴·임상 설계 내재화</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="qbar">
+      <div class="qmark">"</div>
+      <div class="qtext"><strong>스타트업부터 빅파마까지</strong> — AI는 선택이 아닌 기본 인프라가 되고 있다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION DIVIDER: 미래기술
+═══════════════════════════════════════════════ -->
+<div class="slide sec-div-slide" style="min-height:180px;">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="section-tag">Section 05</div>
+    <div class="sec-title-big">미래 AI 기술 전망<br><span style="font-size:24px;color:#94a3b8;font-family:'Noto Sans KR';font-weight:300;letter-spacing:1px;">2026 and Beyond</span></div>
+  </div>
+  <div class="sec-num-big">05</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 10: 미래 — 개인화 의료
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">05 — Future Vision 1/3</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:40px;"><span class="accent">개인화</span> 의료</div>
+      <div class="title-sub">멀티오믹스 통합 AI</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="tech-layout">
+        <div class="tech-main">
+          <div class="tech-desc-box">
+            <div class="tech-label">핵심 기술</div>
+            <div class="tech-name">멀티오믹스 통합 AI</div>
+            <div class="tech-explain">유전체·전사체·단백질체·대사체 데이터를 하나의 모델로 통합 학습해 개인별 최적 치료법을 도출. 집단 평균 기반 치료에서 개인 단위 맞춤 처방으로 전환.</div>
+          </div>
+          <div class="change-box">
+            <div class="change-icon"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+            <div class="change-text"><strong>전망:</strong> 암 환자 유전체 기반 맞춤 항암제 선택 / 생활습관 + 유전체 통합 발병 위험 예측. 부작용 최소화·치료 효율 극대화.</div>
+          </div>
+        </div>
+        <div class="tech-side">
+          <div class="side-box">
+            <div class="side-box-title">핵심 변화</div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text">집단 평균 치료 → 개인 단위 맞춤 처방</span></div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text">부작용 최소화 · 치료 효율 극대화</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">멀티오믹스</div>
+        <div class="note-def">유전체(genomics)·전사체(transcriptomics)·단백질체(proteomics)·대사체(metabolomics) 등 다층 오믹스 데이터를 통합 분석하는 접근.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 11: 미래 — AI 설계 세포 / 합성생물학
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">05 — Future Vision 2/3</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:40px;">AI 설계 세포 <span class="accent">/</span> 합성생물학</div>
+      <div class="title-sub">생성 AI + 합성생물학</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="tech-layout">
+        <div class="tech-main">
+          <div class="tech-desc-box">
+            <div class="tech-label">핵심 기술</div>
+            <div class="tech-name">생성 AI + Biofoundry 자동화</div>
+            <div class="tech-explain">AI가 원하는 기능을 가진 유전자 회로·대사경로·세포를 처음부터 설계하고, biofoundry가 자동 합성·검증. 자연에 존재하지 않는 기능의 세포·단백질 제작이 가능해진다.</div>
+          </div>
+          <div class="change-box">
+            <div class="change-icon"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+            <div class="change-text"><strong>전망:</strong> Ginkgo Bioworks (AI + biofoundry로 맞춤 미생물 설계 자동화) / 희귀난치질환 치료용 CAR-T cell 맞춤 설계.</div>
+          </div>
+        </div>
+        <div class="tech-side">
+          <div class="side-box">
+            <div class="side-box-title">핵심 변화</div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text">자연에 없는 기능의 세포·단백질 제작 가능</span></div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text">기존 불가능한 희귀질환 치료제 개발 현실화</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">Biofoundry</div>
+        <div class="note-def">유전자 합성·조립·검증을 자동화하는 로봇 기반 생물학 실험 플랫폼.</div>
+      </div>
+      <div class="note-item">
+        <div class="note-term">CAR-T cell</div>
+        <div class="note-def">Chimeric Antigen Receptor T cell. 암세포를 표적하도록 유전자 조작된 면역 T세포 치료제.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 12: 미래 — 가상 임상
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">05 — Future Vision 3/3</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:40px;"><span class="accent">가상 임상</span></div>
+      <div class="title-sub">Synthetic Health Data + 디지털 트윈</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="tech-layout">
+        <div class="tech-main">
+          <div class="tech-desc-box">
+            <div class="tech-label">핵심 기술</div>
+            <div class="tech-name">합성 환자 데이터 + 디지털 트윈</div>
+            <div class="tech-explain">실제 환자 데이터를 기반으로 AI가 가상 환자 집단을 생성하고, 시뮬레이션으로 약물 반응·부작용을 예측. Wet lab 실험·대규모 환자 모집을 최소화한다.</div>
+          </div>
+          <div class="change-box">
+            <div class="change-icon"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+            <div class="change-text"><strong>전망:</strong> AI 시뮬레이션으로 임상 전 단계 독성·효능 검증 / 희귀질환 소규모 임상 대체 가능성. 임상 실패율 감소·개발 기간 단축.</div>
+          </div>
+        </div>
+        <div class="tech-side">
+          <div class="side-box">
+            <div class="side-box-title">핵심 변화</div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text">Wet lab 실험·대규모 환자 모집 최소화</span></div>
+            <div class="case-item"><span class="case-dot"></span><span class="case-text">임상 실패율 감소 및 개발 기간 단축</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">디지털 트윈</div>
+        <div class="note-def">실제 환자의 생물학적·임상 데이터를 기반으로 만든 가상 복제 모델. 치료 반응을 시뮬레이션.</div>
+      </div>
+      <div class="note-item">
+        <div class="note-term">Wet lab</div>
+        <div class="note-def">실제 시약·세포·동물을 이용한 실험실 실험. In silico(컴퓨터) 실험과 대비.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 13: 파이프라인 — 분류→설계→자율화
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">06 — Pipeline</div>
+    <div class="title-main" style="font-size:38px;">분류에서 <span class="accent">설계</span>로, 설계에서 <span class="accent">자율화</span>로</div>
+  </div>
+  <div class="divider"></div>
+  <div class="pipeline" style="position:relative;z-index:2;">
+    <div class="pipe-step">
+      <div class="pipe-circle pipe-past"><i class="ti ti-sort-ascending" aria-hidden="true"></i></div>
+      <div class="pipe-label">분류 · 진단</div>
+      <div class="pipe-era">2010s — 2022</div>
+      <div class="pipe-sub">CNN 기반 영상 판독<br>AlphaFold 구조 예측<br>ML 약물 스크리닝</div>
+    </div>
+    <div class="pipe-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+    <div class="pipe-step">
+      <div class="pipe-circle pipe-now"><i class="ti ti-pencil" aria-hidden="true"></i></div>
+      <div class="pipe-label">설계 · 생성</div>
+      <div class="pipe-era">2023 — 2026</div>
+      <div class="pipe-sub">생성형 AI 분자 설계<br>멀티모달 조기진단<br>임상 환자 매칭</div>
+    </div>
+    <div class="pipe-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+    <div class="pipe-step">
+      <div class="pipe-circle pipe-future"><i class="ti ti-robot" aria-hidden="true"></i></div>
+      <div class="pipe-label">자율화 · 개인화</div>
+      <div class="pipe-era">2027+</div>
+      <div class="pipe-sub">멀티오믹스 맞춤 처방<br>AI 설계 세포·합성생물학<br>가상 임상 (디지털 트윈)</div>
+    </div>
+  </div>
+  <div class="qbar" style="position:relative;z-index:2;">
+    <div class="qmark">"</div>
+    <div class="qtext">AI는 <strong>보조 도구</strong>에서 <strong>공동 연구자</strong>로, 그리고 <strong>자율 설계자</strong>로 진화하고 있다.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION DIVIDER: 한계
+═══════════════════════════════════════════════ -->
+<div class="slide sec-div-slide" style="min-height:180px; background:#fff7ed;">
+  <div class="bg-grid"></div>
+  <div class="accent-bar" style="background:#ea580c;"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="section-tag" style="background:#fff7ed;border-color:#fed7aa;color:#ea580c;">Section 07</div>
+    <div class="sec-title-big">AI의 한계<br><span style="font-size:24px;color:#94a3b8;font-family:'Noto Sans KR';font-weight:300;letter-spacing:1px;">Limitations & Challenges</span></div>
+  </div>
+  <div class="sec-num-big" style="color:#fed7aa;">07</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 14: 한계 — 데이터 편향
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar" style="background:#f59e0b;"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">07 — Limitations 1/3</div>
+    <div class="title-main" style="font-size:40px;"><span class="accent">데이터</span> 편향</div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="limit-head">
+        <div class="limit-head-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+        <div class="limit-head-text">AI는 학습 데이터의 한계를 그대로 물려받는다</div>
+      </div>
+      <div class="limit-items">
+        <div class="limit-item warn">현재 대부분의 바이오 AI 모델은 <strong>서구 중심·영어권 데이터</strong>로 학습 — 유전체 데이터에서 유럽계 인종 비율 압도적으로 높음</div>
+        <div class="limit-item warn">임상 데이터: 미국·유럽 병원 EHR 중심 → <strong>한국인·아시아인 대상 예측 정확도</strong> 낮아질 수 있음</div>
+        <div class="limit-item danger">신약 개발: 특정 인종에서만 효과적인 약물이 <strong>"범용"으로 잘못 분류</strong>될 위험</div>
+        <div class="limit-item danger">의료영상: 특정 장비·촬영 환경에 과적합 → <strong>다른 병원 장비에서 성능 저하</strong></div>
+      </div>
+      <div class="limit-one">AI는 데이터가 없는 곳은 보지 못한다</div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">과적합 (Overfitting)</div>
+        <div class="note-def">AI 모델이 학습 데이터에 지나치게 맞춰져 새로운 데이터에 대한 일반화 성능이 떨어지는 현상.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 15: 한계 — Black Box
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar" style="background:#f59e0b;"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">07 — Limitations 2/3</div>
+    <div class="title-main" style="font-size:40px;">설명 불가능성 <span class="accent">(Black Box)</span></div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="limit-head">
+        <div class="limit-head-icon"><i class="ti ti-eye-off" aria-hidden="true"></i></div>
+        <div class="limit-head-text">AI가 왜 이런 판단을 했는지 우리는 모른다</div>
+      </div>
+      <div class="limit-items">
+        <div class="limit-item warn">딥러닝 모델은 수백만 개 파라미터의 비선형 연산 → <strong>판단 근거 추적 불가</strong></div>
+        <div class="limit-item danger">임상: 오진 발생 시 책임 소재 불명확 / FDA·식약처 승인 기준에 <strong>설명 가능성 요구</strong> → 규제 통과 어려움</div>
+        <div class="limit-item danger">신약: AI가 제안한 분자 구조가 <strong>왜 효과적인지 과학적 해석 어려움</strong> / 재현성 문제</div>
+        <div class="limit-item">해결 시도: <strong>XAI (설명 가능한 AI)</strong> 연구 활발하지만 아직 완전하지 않음</div>
+      </div>
+      <div class="limit-one">신뢰하려면 이해할 수 있어야 한다</div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">XAI</div>
+        <div class="note-def">Explainable AI. 설명 가능한 AI. AI의 판단 근거를 인간이 이해할 수 있는 형태로 제공하는 기술 분야.</div>
+      </div>
+      <div class="note-item">
+        <div class="note-term">수백만 개의 연산</div>
+        <div class="note-def">딥러닝 모델 내부에 얽혀 있는 파라미터 연산. 판단 근거를 역추적할 수 없어 "블랙박스"로 불림.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 16: 한계 — 규제·윤리·책임 공백
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar" style="background:#f59e0b;"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">07 — Limitations 3/3</div>
+    <div class="title-main" style="font-size:36px;">규제 · 윤리 · <span class="accent">책임 공백</span></div>
+  </div>
+  <div class="divider"></div>
+  <div class="with-notes" style="position:relative;z-index:2;">
+    <div class="main-content">
+      <div class="limit-head">
+        <div class="limit-head-icon"><i class="ti ti-gavel" aria-hidden="true"></i></div>
+        <div class="limit-head-text">기술은 앞서가는데 제도가 따라오지 못하고 있다</div>
+      </div>
+      <div class="limit-items">
+        <div class="limit-item warn">지식재산권 문제: <strong>AI가 설계한 신약 후보물질의 특허 주체</strong>는 누구인가</div>
+        <div class="limit-item warn">생물안전성 문제: AI가 설계한 유전자·세포가 <strong>생태계에 미치는 영향</strong> 예측 불가</div>
+        <div class="limit-item danger">책임 공백: AI 오진 시 → 개발사? 병원? 의사? <strong>책임 주체 불명확</strong></div>
+        <div class="limit-item">국내: 과기정통부 AI 바이오 확산전략 수립 (2025.4) — 제도 마련 시작 단계<br>글로벌: FDA AI 가이드라인 정비 중 / <strong>EU AI Act 시행 (2024)</strong></div>
+      </div>
+      <div class="limit-one">기술의 속도만큼 제도의 속도도 중요하다</div>
+    </div>
+    <div class="notes-col">
+      <div class="notes-title">용어 정리</div>
+      <div class="note-item">
+        <div class="note-term">EU AI Act</div>
+        <div class="note-def">2024년 시행된 유럽연합의 AI 규제법. AI를 위험 수준에 따라 분류하고 고위험 AI에 강력한 규제를 적용.</div>
+      </div>
+      <div class="note-item">
+        <div class="note-term">생물안전성</div>
+        <div class="note-def">유전자 조작 생물체(GMO 등)가 생태계·인체에 미치는 잠재적 위험을 평가·관리하는 개념.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 17: 나아가야 할 방향
+═══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div style="position:relative;z-index:2;">
+    <div class="slide-num">08 — Vision</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div class="title-main" style="font-size:36px;">우리가 바라는 <span class="accent">AI 의생명</span>의 미래</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:18px;flex:1;">
+
+    <!-- 한계→극복 매핑 테이블 -->
+    <div style="display:grid;grid-template-columns:1fr 28px 1fr;gap:0;align-items:stretch;">
+      <!-- 헤더 -->
+      <div style="background:#fff7ed;border:0.5px solid #fed7aa;border-radius:8px 0 0 0;padding:8px 14px;font-size:10px;color:#ea580c;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;">한계</div>
+      <div style="background:#f1f5f9;display:flex;align-items:center;justify-content:center;border-top:0.5px solid #e2e8f0;border-bottom:0.5px solid #e2e8f0;"></div>
+      <div style="background:#eff6ff;border:0.5px solid #bfdbfe;border-radius:0 8px 0 0;padding:8px 14px;font-size:10px;color:#1e78ff;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;">극복 방향</div>
+      <!-- row 1 -->
+      <div style="background:#fff7ed;border:0.5px solid #fed7aa;border-top:none;padding:10px 14px;font-size:12.5px;color:#7c2d12;font-weight:500;">데이터 편향</div>
+      <div style="background:#f1f5f9;display:flex;align-items:center;justify-content:center;border-top:none;border-bottom:0.5px solid #e2e8f0;font-size:16px;color:#bfdbfe;"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      <div style="background:#eff6ff;border:0.5px solid #bfdbfe;border-top:none;padding:10px 14px;font-size:12px;color:#1e3a5f;">다인종·다기관 데이터 <strong>연합학습</strong> (Federated Learning)</div>
+      <!-- row 2 -->
+      <div style="background:#fff7ed;border:0.5px solid #fed7aa;border-top:none;padding:10px 14px;font-size:12.5px;color:#7c2d12;font-weight:500;">Black Box</div>
+      <div style="background:#f1f5f9;display:flex;align-items:center;justify-content:center;border-top:none;border-bottom:0.5px solid #e2e8f0;font-size:16px;color:#bfdbfe;"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      <div style="background:#eff6ff;border:0.5px solid #bfdbfe;border-top:none;padding:10px 14px;font-size:12px;color:#1e3a5f;"><strong>XAI 의무화</strong> + 규제 기준에 설명가능성 포함</div>
+      <!-- row 3 -->
+      <div style="background:#fff7ed;border:0.5px solid #fed7aa;border-top:none;border-radius:0 0 0 8px;padding:10px 14px;font-size:12.5px;color:#7c2d12;font-weight:500;">규제 공백</div>
+      <div style="background:#f1f5f9;display:flex;align-items:center;justify-content:center;border-top:none;border-bottom:0.5px solid #e2e8f0;font-size:16px;color:#bfdbfe;"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      <div style="background:#eff6ff;border:0.5px solid #bfdbfe;border-top:none;border-radius:0 0 8px 0;padding:10px 14px;font-size:12px;color:#1e3a5f;">기술-제도 동반 성장 <strong>(Regulatory Science)</strong></div>
+    </div>
+
+    <!-- 핵심 메시지 3가지 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div style="background:#f8fafc;border:0.5px solid #e2e8f0;border-top:3px solid #1e78ff;border-radius:0 0 8px 8px;padding:13px 14px;display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:12px;font-weight:700;color:#0f172a;">"설명할 수 있는 AI"</div>
+        <div style="font-size:11.5px;color:#64748b;line-height:1.6;font-weight:300;">왜 그 판단을 했는지 의사와 환자가 이해할 수 있어야 한다</div>
+      </div>
+      <div style="background:#f8fafc;border:0.5px solid #e2e8f0;border-top:3px solid #1e78ff;border-radius:0 0 8px 8px;padding:13px 14px;display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:12px;font-weight:700;color:#0f172a;">"모두를 위한 AI"</div>
+        <div style="font-size:11.5px;color:#64748b;line-height:1.6;font-weight:300;">서구 중심 데이터를 넘어, 아시아·희귀질환 포함한 다양성 확보</div>
+      </div>
+      <div style="background:#f8fafc;border:0.5px solid #e2e8f0;border-top:3px solid #1e78ff;border-radius:0 0 8px 8px;padding:13px 14px;display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:12px;font-weight:700;color:#0f172a;">"기술과 제도가 함께 달리는 AI"</div>
+        <div style="font-size:11.5px;color:#64748b;line-height:1.6;font-weight:300;">혁신이 규제 공백 속에 방치되지 않도록</div>
+      </div>
+    </div>
+
+    <!-- 마무리 한 줄 -->
+    <div style="background:#0f172a;border-radius:10px;padding:16px 22px;display:flex;align-items:center;gap:12px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#1e78ff;opacity:0.5;line-height:1;flex-shrink:0;">"</div>
+      <div style="font-size:13.5px;color:#e2e8f0;line-height:1.7;font-weight:300;">AI는 의학을 <strong style="color:#ffffff;">대체</strong>하는 것이 아니라, 의학이 <strong style="color:#60a5fa;">닿지 못했던 곳</strong>까지 닿게 하는 도구여야 한다</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 18: Q&A
+═══════════════════════════════════════════════ -->
+<div class="slide" style="min-height:300px;">
+  <div class="bg-grid"></div>
+  <div class="accent-bar"></div>
+  <div class="corner-tag">AI × BIOMEDICAL SCIENCES</div>
+  <div class="qa-center" style="position:relative;z-index:2;">
+    <div class="qa-big"><span class="a">Q</span> &amp; <span class="a">A</span></div>
+    <div class="qa-sub">질문과 토론을 환영합니다</div>
+    <div class="qa-pills">
+      <div class="qa-pill">신약 개발 AI</div>
+      <div class="qa-pill">의료 데이터 편향</div>
+      <div class="qa-pill">XAI · 설명 가능성</div>
+      <div class="qa-pill">규제 · 윤리</div>
+      <div class="qa-pill">미래 전망</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
